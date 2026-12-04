@@ -1,0 +1,43 @@
+# AI Career Platform — Production Readiness Checklist
+
+- [x] Full project audited ([PRODUCTION_READINESS_REPORT.md](./PRODUCTION_READINESS_REPORT.md))
+- [x] Security vulnerabilities fixed
+- [x] IDOR fixed (`evidence_file_id` scoped to authenticated user in `StoreProjectRequest`, `StoreCertificateRequest`, `ChatController`)
+- [x] Student data isolation verified (`OwnedResourcePolicy`, scoped queries, tested cross-student 403/422)
+- [x] Authentication secure (registration, login, logout, `is_active` check, Sanctum token abilities)
+- [x] Admin authorization secure (`role:admin` middleware, `is_active` check in `adminLogin`)
+- [x] Password reset implemented (`/api/auth/forgot-password`, `/api/auth/reset-password`, UI flow)
+- [x] Token expiration configured (`SANCTUM_EXPIRATION=1440` in `config/sanctum.php`)
+- [x] Rate limiting implemented (`throttle:15,1`, `throttle:20,1`, `throttle:30,1`, `throttle:120,1`)
+- [x] Demo credentials removed from public frontend UI (`AuthPage.tsx`)
+- [x] AI Demo Mode disabled for production (`AI_DEMO_MODE=false` default in `config/services.php` & `.env.example`, `app()->environment('production')` guard)
+- [x] AI API key secured (server-side only in `config/services.php`)
+- [x] AI context isolated per user (`AiCareerService::generateChatReply` uses only `$user` confirmed records)
+- [x] File upload secured (`mimes` + `mimetypes`, server `$file->getMimeType()`, UUID filenames, 10MB max)
+- [x] Private file download secured (`Gate::authorize('view', ...)`, disk existence check, sanitized filename)
+- [x] Security headers implemented (`SecurityHeadersMiddleware`)
+- [x] CORS production-ready (`CORS_ALLOWED_ORIGINS` env-based in `config/cors.php`, no wildcard `*`)
+- [x] Database indexes added (`2026_01_01_000011_add_production_indexes.php`)
+- [x] Pagination implemented (`AdminController::overview`, `CareerMemoryController::index`, `JobOpportunityController::index`, `EvidenceFileController::index`, `ChatController::index`)
+- [x] API errors handled (clean JSON exception rendering in `bootstrap/app.php`, no stack traces when `APP_DEBUG=false`)
+- [x] Frontend 401 handling implemented (`apiRequest` + `ai-career:unauthorized` listener in `App.tsx`)
+- [x] Production environment configured (`backend/.env.example`, `frontend/.env.example`)
+- [x] `APP_DEBUG=false` for production (`.env.example`)
+- [x] React production build works (`npm run build` verified)
+- [x] Laravel tests pass (`php artisan test`: 7 passed, 46 assertions)
+- [x] Frontend build passes (`tsc && vite build` exit code 0)
+- [x] Student isolation tests pass
+- [x] Admin security tests pass
+- [x] AI tests pass (extraction, draft->confirm, 503 failure when `AI_DEMO_MODE=false` & no key)
+- [x] File security tests pass (invalid type, oversized, unauthorized download, missing file)
+- [x] Assessment tests pass (100% score calculation & skill update)
+- [x] Roadmap tests pass (generation, step progress, cross-student 403)
+- [x] Jobs tests pass (listing, application, duplicate prevention, admin CRUD)
+- [x] Health check implemented (`GET /api/health` with DB connectivity check)
+- [x] Backup documentation complete ([BACKUP_AND_RECOVERY.md](./BACKUP_AND_RECOVERY.md))
+- [x] Deployment guide complete ([DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md))
+- [x] No production localhost dependency (`VITE_API_URL`, `APP_URL`, `CORS_ALLOWED_ORIGINS`)
+- [x] No public secrets
+- [x] No public demo passwords
+- [x] No fake production data
+- [x] Final security audit completed
