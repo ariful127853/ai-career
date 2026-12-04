@@ -10,7 +10,7 @@ frontend/dist/
 bin/
 
 # Local database & runtime data
-mysql/data/
+mysql/
 *.sqlite
 *.sqlite3
 
