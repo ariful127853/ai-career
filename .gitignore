@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts
+node_modules/
+vendor/
+frontend/dist/
+bin/
+
+# Local database & runtime data
+mysql/data/
+*.sqlite
+*.sqlite3
+
+# Logs & framework cache
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/private/*
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitkeep
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.phpunit.result.cache
+composer.phar
