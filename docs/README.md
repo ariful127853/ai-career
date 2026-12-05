@@ -8,7 +8,7 @@
 
 - **Frontend (`frontend/`):** React 18 SPA built with Vite + TypeScript. Communicates with the Laravel API via `VITE_API_URL` (`src/lib/api.ts`) using Sanctum Bearer tokens, automatic `401` session expiration handling, and mobile-responsive navigation (`src/App.tsx`).
 - **Backend (`backend/`):** Laravel 12 REST API with `SecurityHeadersMiddleware`, rate-limited auth/AI/upload routes (`routes/api.php`), `OwnedResourcePolicy` for strict student data isolation, `AiCareerService` (draft-first extraction & isolated advisor context), and `CareerAnalysisService`.
-- **Database (`backend/database/migrations/`):** 11 ordered MySQL migrations (48 domain tables + Sanctum/session/cache tables + composite production indexes).
+- **Database (`backend/database/migrations/`):** 13 ordered MySQL migrations (48 domain tables + Sanctum/session/cache tables + composite production indexes).
 
 ---
 
@@ -26,10 +26,11 @@
 
 ## 3. Database Schema & Migrations
 
-11 migrations in `backend/database/migrations/`:
+13 ordered MySQL migrations in `backend/database/migrations/`:
 - `000001`–`000010`: 48 domain tables (`users`, `admins`, `student_profiles`, `education`, `experiences`, `languages`, `skill_categories`, `skills`, `student_skills`, `skill_assessments`, `assessment_questions`, `question_options`, `assessment_results`, `careers`, `career_skills`, `career_recommendations`, `skill_gaps`, `roadmaps`, `roadmap_steps`, `courses`, `student_courses`, `evidence_files`, `memory_extractions`, `career_memories`, `memory_confirmations`, `career_timeline`, `chat_conversations`, `chat_messages`, `chat_attachments`, `projects`, `project_technologies`, `certificates`, `achievements`, `research_activities`, `cv_profiles`, `cv_versions`, `portfolios`, `portfolio_sections`, `jobs`, `job_skills`, `job_matches`, `internships`, `job_applications`, `interview_records`, `notifications`, `project_teams`, `team_members`, `team_invitations`).
 - `000011_add_production_indexes.php`: Composite indexes on `career_memories(user_id, memory_type, status)`, `job_applications(user_id, created_at)`, and `notifications(user_id, created_at)`.
-
+- `000012_create_cache_tables.php`: Creates the `cache` and `cache_locks` tables for database-backed caching and cache locking.
+- `000013_extend_chat_tables_for_context.php`: Adds conversation summaries and associates chat messages with users, including a foreign key and a composite index.
 ---
 
 ## 4. Environment, Deployment, Backup & Testing
