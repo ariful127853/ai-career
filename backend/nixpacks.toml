@@ -5,4 +5,4 @@ nixPkgs = ["php83", "php83Packages.composer"]
 cmds = ["mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private && chmod -R 775 bootstrap/cache storage && composer install --no-dev --optimize-autoloader --no-interaction"]
 
 [start]
-cmd = "mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private && chmod -R 775 bootstrap/cache storage && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
+cmd = "mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private && chmod -R 775 bootstrap/cache storage && php artisan migrate --force && php artisan app:bootstrap && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
